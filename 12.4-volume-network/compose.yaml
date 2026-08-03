@@ -1,0 +1,16 @@
+﻿services:
+  db:
+    image: mongo:7.0
+    container_name: compose-series12-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+    networks:
+      - key-value-net
+
+volumes:
+  mongodb-data:
+
+networks:
+  key-value-net:
