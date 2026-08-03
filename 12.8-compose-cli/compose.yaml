@@ -1,0 +1,33 @@
+﻿services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.example
+    environment:
+      - MONGODB_HOST=db
+      - PORT=3000
+    depends_on:
+      - db
+    networks:
+      - key-value-net
+
+  db:
+    image: mongo:7.0
+    ports:
+      - "27017:27017"
+    env_file:
+      - .env.example
+    volumes:
+      - mongodb-data:/data/db
+    networks:
+      - key-value-net
+
+volumes:
+  mongodb-data:
+
+networks:
+  key-value-net:
