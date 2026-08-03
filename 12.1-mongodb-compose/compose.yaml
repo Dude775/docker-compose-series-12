@@ -1,0 +1,6 @@
+﻿services:
+  db:
+    image: mongo:7.0
+    container_name: compose-series12-mongo
+    ports:
+      - "27017:27017"
